@@ -122,6 +122,14 @@ npm run db:seed             # cria o admin inicial
 npm run dev                 # http://localhost:3333
 ```
 
+### Testar no navegador
+
+Depois do `npm run dev`, abra **http://localhost:3333**: a tela de login
+aparece e, após entrar com o admin do seed do `.env` (exemplo do
+`.env.example`: `admin@precificador.local` / `admin123`, troque antes de uso
+real), o precificador abre já conectado ao back-end Node — precificação,
+produtos, catálogo, configurações e lojas funcionando pela API.
+
 Confira se está no ar:
 
 ```bash

@@ -22,6 +22,25 @@ npm test                    # 12 testes (precificação + API)
 > `node_modules/@prisma/engines/` e exporte `PRISMA_QUERY_ENGINE_LIBRARY`,
 > `PRISMA_SCHEMA_ENGINE_BINARY` e `PRISMA_FMT_BINARY` apontando para eles.
 
+## Testar no navegador (front + back-end Node)
+
+O Fastify serve o front-end estático de `backend/public/` (tela do precificador
+extraída de `servico.php`, sem PHP e sem dados de lojas embutidos; lojas,
+produtos, catálogo e configurações vêm da API Node).
+
+1. Rode os passos acima (`npm run dev`).
+2. Abra **http://localhost:3333** — sem sessão, você cai na tela de login
+   (**http://localhost:3333/login**).
+3. Entre com o admin do seed definido no `.env` (valores de exemplo do
+   `.env.example`: `admin@precificador.local` / `admin123` — **troque antes de
+   qualquer uso real**).
+4. A tela do precificador carrega já conectada: precificação, produtos,
+   catálogo, configurações e lojas chamam os endpoints Node com sessão e
+   CSRF (`x-csrf-token`) automáticos via `public/assets/adapter.js`.
+
+O front/PHP original (`servico.php`, `app-copy-price.js` na raiz) não foi
+apagado e continua como reserva.
+
 ## Produção (MySQL, mesmo banco do PHP)
 
 `prisma/schema.prisma` é o schema MySQL espelhando as tabelas atuais

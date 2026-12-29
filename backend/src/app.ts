@@ -1,6 +1,9 @@
 import Fastify from 'fastify';
 import cookie from '@fastify/cookie';
 import multipart from '@fastify/multipart';
+import fastifyStatic from '@fastify/static';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
 import ExcelJS from 'exceljs';
 import { z } from 'zod';
 import { prisma } from './lib/db.js';
@@ -20,6 +23,12 @@ export async function buildApp() {
   app.addHook('onSend', async (_req, reply) => { reply.header('Cache-Control', 'no-store'); });
 
   app.get('/health', async () => ({ ok: true, service: 'precificador-backend' }));
+
+  // ---------- Front-end estático (tela do precificador + login) ----------
+  const publicDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
+  // wildcard:false serve cada arquivo de public/ (index.html em /) sem colidir com a API.
+  await app.register(fastifyStatic, { root: publicDir, prefix: '/', wildcard: false });
+  app.get('/login', async (_req, reply) => reply.sendFile('login.html'));
 
   // ---------- Auth (login.php / logout.php) ----------
   const loginSchema = z.object({ email: z.string().email(), senha: z.string().min(1) });
