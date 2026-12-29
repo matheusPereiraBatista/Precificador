@@ -1,0 +1,10 @@
+Logos locais para identificacao dos marketplaces no precificador.
+Para substituir uma logo, mantenha o nome e o formato do arquivo em uso.
+As marcas sao de seus respectivos proprietarios.
+
+mercado-livre.png: imagem fornecida pelo usuario.
+mercado-livre.svg: versao anterior, Wikimedia Commons.
+amazon.svg: Wikimedia Commons, Amazon logo (2012-2024)
+magalu.svg: Wikimedia Commons, Magalu (2019)
+shopee.png: imagem fornecida pelo usuario.
+shopee.svg e tiktok.svg: Simple Icons (icones de marca)

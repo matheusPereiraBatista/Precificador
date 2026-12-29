@@ -1,0 +1,13 @@
+services:
+  rentabilidade:
+    build:
+      context: /mnt/DATA/precificador/app/rentabilidade_marketplaces
+      dockerfile: Dockerfile
+    container_name: rentabilidade_marketplaces
+    restart: unless-stopped
+    ports:
+      - "8081:3000"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000

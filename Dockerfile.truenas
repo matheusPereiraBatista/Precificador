@@ -1,0 +1,15 @@
+FROM php:8.3-apache-bookworm
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libzip-dev \
+    && docker-php-ext-install pdo_mysql zip \
+    && a2enmod headers rewrite \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /var/www/html
+COPY . /var/www/html
+
+RUN rm -f /var/www/html/.env /var/www/html/precificador-*.zip \
+    && chown -R www-data:www-data /var/www/html
+
+EXPOSE 80

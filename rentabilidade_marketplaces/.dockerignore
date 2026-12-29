@@ -1,0 +1,11 @@
+node_modules
+.next
+.vinext
+.wrangler
+.sites-runtime
+dist
+tmp
+npm-debug.log*
+.env
+.env.local
+*.zip
