@@ -1,9 +1,0 @@
-.git
-.agents
-.codex
-.env
-.env.*
-*.zip
-Dockerfile
-docker-compose.yml
-precificador-*.zip
