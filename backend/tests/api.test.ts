@@ -52,6 +52,26 @@ describe('API Node', () => {
     expect(dados.statusCode).toBe(200);
     expect(dados.body).toContain('fictícios');
   });
+  it('rotas de Cadastros exigem sessão e servem a página logado', async () => {
+    const rotas = ['/cadastros/produtos', '/cadastros/clientes-fornecedores', '/cadastros/vendedores',
+      '/cadastros/contas-financeiras', '/cadastros/categorias-financeiras', '/cadastros/formas-pagamento',
+      '/cadastros/campanhas-ads', '/cadastros/categorias-produtos', '/cadastros/listas-precos',
+      '/cadastros/relatorio-vendas'];
+    for (const url of rotas) {
+      const semSessao = await app.inject({ url });
+      expect(semSessao.statusCode).toBe(302);
+      expect(semSessao.headers.location).toBe('/login');
+    }
+    const { cookie } = await login('user@teste.local');
+    for (const url of rotas) {
+      const res = await app.inject({ url, headers: { cookie } });
+      expect(res.statusCode).toBe(200);
+      expect(res.body).toContain('Cadastros');
+    }
+    const dados = await app.inject({ url: '/assets/cadastros-data.js' });
+    expect(dados.statusCode).toBe(200);
+    expect(dados.body).toContain('fictícios');
+  });
   it('rejeita sem sessão e sem CSRF', async () => {
     expect((await app.inject({ url: '/api/products' })).statusCode).toBe(401);
     const { cookie } = await login('user@teste.local');

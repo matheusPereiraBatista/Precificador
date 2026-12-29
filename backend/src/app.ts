@@ -48,6 +48,27 @@ export async function buildApp() {
     });
   }
 
+  // ---------- Cadastros (categoria baseada nos sketches; dados de demonstração no front) ----------
+  const cadastrosRoutes = [
+    '/cadastros/produtos',
+    '/cadastros/clientes-fornecedores',
+    '/cadastros/vendedores',
+    '/cadastros/contas-financeiras',
+    '/cadastros/categorias-financeiras',
+    '/cadastros/formas-pagamento',
+    '/cadastros/campanhas-ads',
+    '/cadastros/categorias-produtos',
+    '/cadastros/listas-precos',
+    '/cadastros/relatorio-vendas',
+  ];
+  for (const route of cadastrosRoutes) {
+    app.get(route, async (req, reply) => {
+      const auth = await currentUser(req);
+      if (!auth || auth.user.statusAssinatura === 'inativa') return reply.redirect('/login');
+      return reply.sendFile('cadastros.html');
+    });
+  }
+
   // ---------- Auth (login.php / logout.php) ----------
   const loginSchema = z.object({ email: z.string().email(), senha: z.string().min(1) });
   app.post('/api/auth/login', async (req, reply) => {

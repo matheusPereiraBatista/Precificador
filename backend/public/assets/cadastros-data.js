@@ -1,0 +1,123 @@
+// Dados de demonstração de Cadastros (100% fictícios).
+// Nenhum número, nome ou texto dos prints de referência foi copiado.
+// Preparado para trocar por chamadas à API: cada view consome só este objeto.
+window.CADASTROS_DATA = {
+  demo: true,
+  usuario: { nome: 'Loja Exemplo', detalhe: 'Conta de demonstração' },
+  menu: [
+    { titulo: 'Produtos', itens: [
+      ['Produtos', '/cadastros/produtos'],
+      ['Categorias de produtos', '/cadastros/categorias-produtos'],
+      ['Listas de preços', '/cadastros/listas-precos'],
+    ] },
+    { titulo: 'Clientes', itens: [
+      ['Clientes e fornecedores', '/cadastros/clientes-fornecedores'],
+      ['Vendedores', '/cadastros/vendedores'],
+    ] },
+    { titulo: 'Financeiro', itens: [
+      ['Contas financeiras', '/cadastros/contas-financeiras'],
+      ['Categorias financeiras', '/cadastros/categorias-financeiras'],
+      ['Formas de pagamento', '/cadastros/formas-pagamento'],
+    ] },
+    { titulo: 'Outros', itens: [
+      ['Gestão de campanhas (ADS)', '/cadastros/campanhas-ads'],
+      ['Relatório de vendas', '/cadastros/relatorio-vendas'],
+    ] },
+  ],
+  produtos: [
+    { codigo: 'EX-1001', descricao: 'Produto exemplo A — item simples', unidade: 'UN', preco: 49.9, estoque: 120, situacao: 'Ativo', categoria: 'Categoria exemplo A' },
+    { codigo: 'EX-1002', descricao: 'Produto exemplo B — kit com 2 unidades', unidade: 'KIT', preco: 89.9, estoque: 45, situacao: 'Ativo', categoria: 'Categoria exemplo B' },
+    { codigo: 'EX-1003', descricao: 'Produto exemplo C — variação única', unidade: 'UN', preco: 129.9, estoque: 0, situacao: 'Sem estoque', categoria: 'Categoria exemplo A' },
+    { codigo: 'EX-1004', descricao: 'Produto exemplo D — linha econômica', unidade: 'UN', preco: 29.9, estoque: 310, situacao: 'Ativo', categoria: 'Categoria exemplo C' },
+    { codigo: 'EX-1005', descricao: 'Produto exemplo E — edição limitada', unidade: 'UN', preco: 199.9, estoque: 18, situacao: 'Ativo', categoria: 'Categoria exemplo B' },
+    { codigo: 'EX-1006', descricao: 'Produto exemplo F — aguardando foto', unidade: 'UN', preco: 59.9, estoque: 72, situacao: 'Inativo', categoria: 'Categoria exemplo C' },
+    { codigo: 'EX-1007', descricao: 'Produto exemplo G — pacote família', unidade: 'KIT', preco: 149.9, estoque: 26, situacao: 'Ativo', categoria: 'Categoria exemplo A' },
+    { codigo: 'EX-1008', descricao: 'Produto exemplo H — reposição', unidade: 'UN', preco: 39.9, estoque: 540, situacao: 'Ativo', categoria: 'Categoria exemplo C' },
+  ],
+  contatos: [
+    { codigo: 'C-001', nome: 'Cliente Exemplo Um', tipo: 'Cliente', documento: '000.000.000-00', cidade: 'Cidade Exemplo/SP', telefone: '(00) 90000-0001', situacao: 'Ativo' },
+    { codigo: 'C-002', nome: 'Cliente Exemplo Dois', tipo: 'Cliente', documento: '000.000.000-00', cidade: 'Cidade Exemplo/MG', telefone: '(00) 90000-0002', situacao: 'Ativo' },
+    { codigo: 'F-001', nome: 'Fornecedor Exemplo Alfa Ltda.', tipo: 'Fornecedor', documento: '00.000.000/0001-00', cidade: 'Cidade Exemplo/PR', telefone: '(00) 3000-0001', situacao: 'Ativo' },
+    { codigo: 'C-003', nome: 'Cliente Exemplo Três', tipo: 'Cliente', documento: '000.000.000-00', cidade: 'Cidade Exemplo/RJ', telefone: '(00) 90000-0003', situacao: 'Ativo' },
+    { codigo: 'F-002', nome: 'Fornecedor Exemplo Beta ME', tipo: 'Fornecedor', documento: '00.000.000/0001-00', cidade: 'Cidade Exemplo/BA', telefone: '(00) 3000-0002', situacao: 'Inativo' },
+    { codigo: 'C-004', nome: 'Cliente Exemplo Quatro', tipo: 'Cliente', documento: '000.000.000-00', cidade: 'Cidade Exemplo/RS', telefone: '(00) 90000-0004', situacao: 'Ativo' },
+  ],
+  vendedores: [],
+  contasFinanceiras: [
+    { instituicao: 'Caixa', descricao: 'Caixa da loja', tipo: 'Manual', situacao: 'Ativo', boleto: 'Sem integração', tipoConta: 'Caixa' },
+    { instituicao: 'Banco Exemplo', descricao: 'Conta principal', tipo: 'Integrada', situacao: 'Ativo', boleto: 'Integrado', tipoConta: 'Corrente' },
+    { instituicao: 'Conta Digital Exemplo', descricao: 'Recebimentos de marketplaces', tipo: 'Integrada', situacao: 'Ativo', boleto: 'Integrado', tipoConta: 'Digital' },
+    { instituicao: 'Banco Exemplo', descricao: 'Conta reserva', tipo: 'Manual', situacao: 'Inativo', boleto: 'Sem integração', tipoConta: 'Poupança' },
+  ],
+  categoriasFinanceiras: {
+    receitas: [
+      { nome: '1. RECEITAS', nivel: 0, grupo: true },
+      { nome: 'Vendas de produtos', nivel: 0, grupo: true },
+      { nome: 'Vendas em marketplaces', nivel: 1 },
+      { nome: 'Vendas na loja virtual', nivel: 1 },
+      { nome: 'Frete recebido', nivel: 1 },
+      { nome: 'Outras receitas operacionais', nivel: 0, grupo: true },
+      { nome: 'Reembolsos', nivel: 1 },
+      { nome: 'Indenizações', nivel: 1 },
+      { nome: 'Outras receitas não operacionais', nivel: 0, grupo: true },
+      { nome: 'Aportes dos sócios', nivel: 1 },
+    ],
+    despesas: [
+      { nome: '2. DESPESAS', nivel: 0, grupo: true },
+      { nome: 'Custo da mercadoria', nivel: 0, grupo: true },
+      { nome: 'Compra de produtos', nivel: 1 },
+      { nome: 'Frete de entrada', nivel: 1 },
+      { nome: 'Despesas de venda', nivel: 0, grupo: true },
+      { nome: 'Comissões de marketplace', nivel: 1 },
+      { nome: 'Publicidade e campanhas', nivel: 1 },
+      { nome: 'Despesas administrativas', nivel: 0, grupo: true },
+      { nome: 'Aluguel', nivel: 1 },
+      { nome: 'Energia e internet', nivel: 1 },
+    ],
+  },
+  formasPagamento: [
+    { descricao: 'Boleto', tipo: 'Boleto bancário', destino: 'Conta a receber/pagar', conta: '—', aplicavel: 'Vendas e compras', situacao: 'Ativa' },
+    { descricao: 'Boleto — Conta digital', tipo: 'Boleto bancário', destino: 'Conta a receber/pagar', conta: 'Conta digital', aplicavel: 'Vendas e compras', situacao: 'Ativa' },
+    { descricao: 'Cheque', tipo: 'Cheque', destino: 'Conta a receber/pagar', conta: '—', aplicavel: 'Vendas e compras', situacao: 'Ativa' },
+    { descricao: 'Depósito bancário', tipo: 'Depósito', destino: 'Conta a receber/pagar', conta: '—', aplicavel: 'Vendas e compras', situacao: 'Ativa' },
+    { descricao: 'Dinheiro', tipo: 'Dinheiro', destino: 'Caixa e bancos', conta: 'Caixa', aplicavel: 'Vendas e compras', situacao: 'Ativa' },
+    { descricao: 'Pix', tipo: 'Pagamento instantâneo', destino: 'Conta a receber/pagar', conta: '—', aplicavel: 'Vendas e compras', situacao: 'Ativa' },
+    { descricao: 'Pix — Conta digital', tipo: 'Pagamento instantâneo', destino: 'Conta a receber/pagar', conta: 'Conta digital', aplicavel: 'Vendas e compras', situacao: 'Ativa' },
+    { descricao: 'Vale-troca', tipo: 'Crédito em loja', destino: 'Ficha financeira', conta: '—', aplicavel: 'Vendas', situacao: 'Inativa' },
+  ],
+  maquinasPos: [
+    { descricao: 'Maquininha exemplo 1', operadora: 'Operadora Exemplo', conta: 'Conta principal', taxa: '2,99%', situacao: 'Ativa' },
+    { descricao: 'Maquininha exemplo 2', operadora: 'Operadora Exemplo', conta: 'Conta digital', taxa: '3,49%', situacao: 'Ativa' },
+  ],
+  campanhas: {
+    lojas: [
+      { id: '', nome: 'Selecione uma opção' },
+      { id: 'canal-a', nome: 'Canal A — Loja Exemplo' },
+      { id: 'canal-b', nome: 'Canal B — Loja Exemplo' },
+    ],
+    itens: [
+      { nome: 'Campanha exemplo — produtos em alta', canal: 'Canal A', investimento: 350, cliques: 1240, vendas: 86, retorno: 4.2, situacao: 'Ativa' },
+      { nome: 'Campanha exemplo — lançamento', canal: 'Canal A', investimento: 180, cliques: 640, vendas: 31, retorno: 2.8, situacao: 'Ativa' },
+      { nome: 'Campanha exemplo — liquidação', canal: 'Canal B', investimento: 120, cliques: 410, vendas: 12, retorno: 1.4, situacao: 'Pausada' },
+    ],
+  },
+  categoriasProdutos: [
+    { nome: 'Categoria exemplo A', pai: '—', multiloja: 'Sim', nivel: 0 },
+    { nome: 'Subcategoria A1', pai: 'Categoria exemplo A', multiloja: 'Sim', nivel: 1 },
+    { nome: 'Subcategoria A2', pai: 'Categoria exemplo A', multiloja: 'Não', nivel: 1 },
+    { nome: 'Categoria exemplo B', pai: '—', multiloja: 'Sim', nivel: 0 },
+    { nome: 'Subcategoria B1', pai: 'Categoria exemplo B', multiloja: 'Sim', nivel: 1 },
+    { nome: 'Categoria exemplo C', pai: '—', multiloja: 'Não', nivel: 0 },
+    { nome: 'Categoria exemplo D', pai: '—', multiloja: 'Sim', nivel: 0 },
+    { nome: 'Categoria exemplo E', pai: '—', multiloja: 'Não', nivel: 0 },
+  ],
+  listasPrecos: [],
+  relatorioVendas: [
+    { produto: 'Produto exemplo A', quantidade: 1, unitario: 52.9, desconto: 0, frete: 12, despesas: 0, imposto: 0 },
+    { produto: 'Produto exemplo B', quantidade: 2, unitario: 79.9, desconto: 10, frete: 0, despesas: 5, imposto: 0 },
+    { produto: 'Produto exemplo C', quantidade: 1, unitario: 149.9, desconto: 20, frete: 18, despesas: 0, imposto: 0 },
+    { produto: 'Produto exemplo D', quantidade: 3, unitario: 29.9, desconto: 0, frete: 9, despesas: 0, imposto: 0 },
+    { produto: 'Produto exemplo E', quantidade: 1, unitario: 99.9, desconto: 5, frete: 0, despesas: 0, imposto: 0 },
+    { produto: 'Produto exemplo F', quantidade: 2, unitario: 59.9, desconto: 0, frete: 14.9, despesas: 2.5, imposto: 0 },
+  ],
+};

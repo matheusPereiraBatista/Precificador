@@ -19,15 +19,24 @@
 
   // ---------- Componentes ----------
   function topbar() {
-    const vertentes = [
-      ['Meu Negócio', '/meu-negocio', true], ['Cadastros', null], ['Vendas', null], ['Estoque', null], ['Financeiro', null],
+    const menuCadastros = [
+      ['Produtos', [['Produtos', '/cadastros/produtos'], ['Categorias de produtos', '/cadastros/categorias-produtos'], ['Listas de preços', '/cadastros/listas-precos']]],
+      ['Clientes', [['Clientes e fornecedores', '/cadastros/clientes-fornecedores'], ['Vendedores', '/cadastros/vendedores']]],
+      ['Financeiro', [['Contas financeiras', '/cadastros/contas-financeiras'], ['Categorias financeiras', '/cadastros/categorias-financeiras'], ['Formas de pagamento', '/cadastros/formas-pagamento']]],
+      ['Outros', [['Gestão de campanhas (ADS)', '/cadastros/campanhas-ads'], ['Relatório de vendas', '/cadastros/relatorio-vendas']]],
     ];
     return `<header class="mn-topbar">
       <a class="mn-brand" href="/"><span class="mn-brand-mark" aria-hidden="true">P</span> Precificador</a>
       <nav class="mn-vertentes" aria-label="Categorias do sistema">
-        ${vertentes.map(([nome, href, atual]) => href
-          ? `<a class="mn-vertente" href="${href}" ${atual ? 'aria-current="page"' : ''}>${nome} ▾</a>`
-          : `<button class="mn-vertente" type="button" data-em-breve="${nome}">${nome} ▾<small>em breve</small></button>`).join('')}
+        <a class="mn-vertente" href="/meu-negocio" aria-current="page">Meu Negócio ▾</a>
+        <span class="cad-mega-wrap">
+          <button class="mn-vertente" type="button" id="mn-cadastros-btn" aria-haspopup="true" aria-expanded="false">Cadastros ▾</button>
+          <div class="cad-mega" id="mn-cadastros-mega" hidden role="menu" aria-label="Cadastros">
+            ${menuCadastros.map(([coluna, itens]) => `<div><h3>${coluna}</h3>
+              ${itens.map(([nome, href]) => `<a href="${href}" role="menuitem">${nome}</a>`).join('')}</div>`).join('')}
+          </div>
+        </span>
+        ${['Vendas', 'Estoque', 'Financeiro'].map((nome) => `<button class="mn-vertente" type="button" data-em-breve="${nome}">${nome} ▾<small>em breve</small></button>`).join('')}
       </nav>
       <label class="mn-busca"><span aria-hidden="true">⌕</span>
         <input id="mn-busca" type="search" placeholder="Pesquisar" aria-label="Pesquisar no Meu Negócio" /></label>
@@ -43,8 +52,8 @@
       ['Pedidos de Venda', '/meu-negocio/dashboard/pedidos-de-venda'], ['Venda por Vendedor', null],
       ['Venda Canal (24 meses)', '/meu-negocio/dashboard/vendas-canal'], ['Previsão de Estoque', null]] },
     { titulo: 'Gestão de Marketplaces', itens: [['Canais conectados', null]] },
-    { titulo: 'Produtos', itens: [['Listagem de produtos', null]] },
-    { titulo: 'Clientes', itens: [['Clientes e fornecedores', null]] },
+    { titulo: 'Produtos', itens: [['Listagem de produtos', '/cadastros/produtos']] },
+    { titulo: 'Clientes', itens: [['Clientes e fornecedores', '/cadastros/clientes-fornecedores']] },
     { titulo: 'Desempenho', itens: [['Curva ABC', null], ['Metas', '/meu-negocio/dashboard/metas']] },
     { titulo: 'Acompanhe no WhatsApp', itens: [['Alertas de margem', null]] },
     { titulo: 'Ajustes', itens: [['Preferências do dashboard', null]] },
@@ -322,6 +331,19 @@
   }
 
   function ligarEventos() {
+    const btnCad = app.querySelector('#mn-cadastros-btn');
+    const megaCad = app.querySelector('#mn-cadastros-mega');
+    if (btnCad && megaCad) {
+      btnCad.addEventListener('click', () => {
+        megaCad.hidden = !megaCad.hidden;
+        btnCad.setAttribute('aria-expanded', String(!megaCad.hidden));
+      });
+      document.addEventListener('click', (e) => {
+        if (!megaCad.hidden && !e.target.closest('.cad-mega-wrap')) {
+          megaCad.hidden = true; btnCad.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
     app.querySelectorAll('[data-em-breve]').forEach((b) => b.addEventListener('click', () => emBreve(b.dataset.emBreve)));
     app.querySelectorAll('[data-grupo]').forEach((b) => b.addEventListener('click', () => {
       const itens = b.nextElementSibling, aberto = b.getAttribute('aria-expanded') === 'true';
