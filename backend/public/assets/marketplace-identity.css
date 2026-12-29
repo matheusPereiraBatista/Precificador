@@ -1,0 +1,9 @@
+.service-input-card.marketplace-identity-card { border: 2px solid var(--marketplace-border, #cbd5e1); }
+.marketplace-identity-header { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:38px; }
+.marketplace-identity-header h2 { margin:0; }
+.marketplace-identity { display:flex; align-items:center; justify-content:center; gap:5px; width:128px; height:42px; flex:none; max-width:55%; padding:4px 8px; border-radius:5px; background:#fff; color:#172033; font-size:14px; font-weight:600; }
+.marketplace-identity img { display:block; flex:none; width:112px; height:34px; max-width:100%; object-fit:contain; }
+.marketplace-identity img.marketplace-symbol { width:30px; height:30px; }
+.marketplace-identity img[hidden] { display:none; }
+.marketplace-identity span { white-space:nowrap; }
+@media (max-width:420px) { .marketplace-identity { max-width:58%; } }

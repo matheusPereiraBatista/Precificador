@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entrar — Precificador Fácil</title>
+  <link rel="stylesheet" href="/assets/styles-copy-price.css" />
+  <style>
+    body { display: grid; place-items: center; min-height: 100vh; margin: 0; }
+    .login-card { width: min(380px, 92vw); padding: 32px 28px; }
+    .login-card h1 { margin: 0 0 4px; font-size: 1.5rem; }
+    .login-card p { margin: 0 0 20px; opacity: .75; }
+    .login-card label { display: block; margin: 14px 0 6px; font-weight: 600; }
+    .login-card input { width: 100%; box-sizing: border-box; padding: 11px 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 1rem; }
+    .login-card button { width: 100%; margin-top: 22px; padding: 12px; border: 0; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; background: #4830b9; color: #fff; }
+    .login-card button:disabled { opacity: .6; cursor: wait; }
+    #loginError { display: none; margin-top: 16px; padding: 10px 12px; border-radius: 10px; background: #fef2f2; color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <main class="card login-card">
+    <h1>🏷️ Precificador Fácil</h1>
+    <p>Entre para precificar nos marketplaces.</p>
+    <form id="loginForm">
+      <label for="email">E-mail</label>
+      <input id="email" type="email" autocomplete="username" required />
+      <label for="senha">Senha</label>
+      <input id="senha" type="password" autocomplete="current-password" required />
+      <button id="loginBtn" type="submit">Entrar</button>
+      <div id="loginError" role="alert"></div>
+    </form>
+  </main>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('loginBtn');
+      const errorBox = document.getElementById('loginError');
+      btn.disabled = true; btn.textContent = 'Entrando...'; errorBox.style.display = 'none';
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: document.getElementById('email').value.trim(),
+            senha: document.getElementById('senha').value,
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.message || 'E-mail ou senha inválidos.');
+        if (data.csrfToken) sessionStorage.setItem('csrfToken', data.csrfToken);
+        window.location.href = '/';
+      } catch (err) {
+        errorBox.textContent = err.message || 'Não foi possível entrar. Tente de novo.';
+        errorBox.style.display = 'block';
+        btn.disabled = false; btn.textContent = 'Entrar';
+      }
+    });
+  </script>
+</body>
+</html>

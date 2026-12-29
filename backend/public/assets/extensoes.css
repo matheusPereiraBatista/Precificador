@@ -1,0 +1,56 @@
+/* Central de Extensões — somente visual (sem integração com servidor). */
+.service-page #tabBtnExtensions{order:9}
+.service-page .service-tabs .tab-btn .tab-btn-chevron{margin-left:auto;width:15px;height:15px;opacity:.7}
+
+.ext-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:6px}
+.ext-head h2{margin:0;font-size:26px}
+.ext-head p{margin:4px 0 0}
+.ext-search{display:flex;align-items:center;gap:8px;min-width:min(420px,100%);padding:0 12px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.ext-search svg{width:16px;height:16px;color:var(--muted);flex:none}
+.ext-search input{flex:1;border:0;background:transparent;color:var(--text);padding:11px 0;font-size:13px;outline:none}
+
+.ext-inner-tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin:14px 0 22px;overflow-x:auto}
+.ext-inner-tab{display:inline-flex;align-items:center;gap:7px;padding:10px 2px;border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.ext-inner-tab svg{width:15px;height:15px}
+.ext-inner-tab:hover{color:var(--text)}
+.ext-inner-tab.active{color:var(--primary);border-bottom-color:var(--primary)}
+
+.ext-section-title{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:17px}
+.ext-section-title svg{width:17px;height:17px;color:var(--primary)}
+.ext-section-sub{margin:0 0 16px;font-size:13px}
+
+.ext-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.ext-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:border-color .15s ease,transform .15s ease}
+.ext-card:hover{border-color:var(--primary);transform:translateY(-2px)}
+.ext-card[hidden]{display:none}
+.ext-card-brand{display:grid;place-items:center;height:86px;padding:10px;text-align:center}
+.ext-card-brand span{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.ext-card-brand small{display:block;margin-top:3px;font-size:11px;font-weight:600;opacity:.85}
+.ext-card-body{display:flex;flex-direction:column;gap:7px;flex:1;padding:15px 16px 16px}
+.ext-card-body h3{margin:0;font-size:15px}
+.ext-card-body p{margin:0;font-size:13px;flex:1}
+.ext-badge{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:rgba(91,44,255,.12);color:var(--primary);font-size:11px;font-weight:700}
+.ext-badge svg{width:11px;height:11px}
+.ext-connect-btn{margin-top:6px;padding:10px 14px;border:1px solid var(--primary);border-radius:8px;background:transparent;color:var(--primary);font-size:13px;font-weight:700;cursor:pointer}
+.ext-connect-btn:hover{background:var(--primary);color:#fff}
+
+.ext-empty{display:grid;place-items:center;gap:8px;padding:56px 20px;text-align:center;background:var(--surface);border:1px dashed var(--line);border-radius:10px}
+.ext-empty svg{width:38px;height:38px;color:var(--muted)}
+.ext-empty h3{margin:0;font-size:16px}
+.ext-empty p{margin:0;font-size:13px;max-width:420px}
+.ext-no-results{padding:26px;text-align:center;color:var(--muted);font-size:13px}
+
+.ext-modal-backdrop{position:fixed;inset:0;display:none;place-items:center;padding:18px;background:rgba(8,10,20,.62);z-index:60}
+.ext-modal-backdrop.open{display:grid}
+.ext-modal{width:min(430px,100%);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;text-align:center;box-shadow:var(--shadow)}
+.ext-modal .ext-modal-brand{display:grid;place-items:center;height:74px;border-radius:9px;margin-bottom:16px}
+.ext-modal .ext-modal-brand span{font-size:20px;font-weight:800}
+.ext-modal h3{margin:0 0 8px;font-size:18px}
+.ext-modal p{margin:0 0 18px;font-size:13px}
+.ext-modal button{padding:10px 22px;border:0;border-radius:8px;background:var(--primary);color:#fff;font-size:13px;font-weight:700;cursor:pointer}
+
+@media(max-width:800px){
+  .ext-head{align-items:stretch}
+  .ext-search{min-width:100%}
+  .ext-grid{grid-template-columns:1fr}
+}

@@ -1,0 +1,98 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id               Int      @id @default(autoincrement())
+  nome             String   
+  email            String   @unique 
+  senha            String   
+  statusAssinatura String   @default("inativa") @map("status_assinatura") 
+  role             String   @default("user") 
+  createdAt        DateTime? @default(now()) @map("created_at")
+  emailVerifiedAt  DateTime? @map("email_verified_at")
+  produtos         Produto[]
+  catalogo         ProductCatalog[]
+  settings         UserSettings?
+  sessoes          Sessao[]
+  @@map("usuarios")
+}
+model Produto {
+  id        Int      @id @default(autoincrement())
+  usuarioId Int      @map("usuario_id")
+  clientId  String   @map("client_id") 
+  dados     String   
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  @@unique([usuarioId, clientId], map: "uniq_usuario_client")
+  @@index([usuarioId], map: "idx_usuario_id")
+  @@map("produtos")
+}
+model ProductCatalog {
+  id        Int      @id @default(autoincrement())
+  usuarioId Int      @map("usuario_id")
+  sku       String   
+  nome      String   
+  valor     Decimal  
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  @@unique([usuarioId, sku], map: "uniq_catalog_usuario_sku")
+  @@index([usuarioId, nome], map: "idx_catalog_usuario_nome")
+  @@index([usuarioId, sku], map: "idx_catalog_usuario_sku")
+  @@map("product_catalog")
+}
+model UserSettings {
+  usuarioId     Int      @id @map("usuario_id")
+  generalConfig String?  @map("general_config") 
+  channelConfig String?  @map("channel_config") 
+  updatedAt     DateTime @updatedAt @map("updated_at")
+  usuario       Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  @@map("user_settings")
+}
+model StoreAccount {
+  id          Int      @id @default(autoincrement())
+  loja        String   
+  responsavel String?  
+  status      String?  
+  marketplace String?  
+  envios      String?  
+  erp         String?  
+  cnpj        String?  
+  observacoes String?  
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  @@index([loja], map: "idx_store_loja")
+  @@index([responsavel], map: "idx_store_responsavel")
+  @@index([status], map: "idx_store_status")
+  @@index([marketplace], map: "idx_store_marketplace")
+  @@map("store_accounts")
+}
+model RateLimit {
+  rateKey        String    @id @map("rate_key") 
+  bucket         String    
+  identifierHash String    @map("identifier_hash") 
+  attempts       Int       @default(0)
+  firstAttemptAt DateTime  @map("first_attempt_at")
+  lastAttemptAt  DateTime  @map("last_attempt_at")
+  blockedUntil   DateTime? @map("blocked_until")
+  @@index([bucket, identifierHash], map: "idx_bucket_identifier")
+  @@index([blockedUntil], map: "idx_blocked_until")
+  @@map("rate_limits")
+}
+model Sessao {
+  id        String   @id
+  usuarioId Int      @map("usuario_id")
+  csrfToken String   @map("csrf_token") 
+  expiresAt DateTime @map("expires_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  @@index([usuarioId])
+  @@map("sessoes")
+}
