@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="/assets/styles-copy-price.css" />
 <link rel="stylesheet" href="/assets/marketplace-identity.css" />
 <link rel="stylesheet" href="/assets/menu-lateral.css" />
+<link rel="stylesheet" href="/assets/extensoes.css" />
 <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 </head>
 
@@ -51,6 +52,7 @@
       <div class="sidebar-label sidebar-administration">Administração</div>
       <button id="tabBtnConfig" class="tab-btn" type="button"><i data-lucide="settings-2" aria-hidden="true"></i><span>Configuração de canal</span></button>
       <button id="tabBtnGeneral" class="tab-btn" type="button"><i data-lucide="sliders-horizontal" aria-hidden="true"></i><span>Configurações gerais</span></button>
+      <button id="tabBtnExtensions" class="tab-btn" type="button"><i data-lucide="layout-grid" aria-hidden="true"></i><span>Extensões</span><i data-lucide="chevron-down" class="tab-btn-chevron" aria-hidden="true"></i></button>
     </div>
 
     <section id="tabPricing" class="tab-panel active">
@@ -832,9 +834,50 @@
     </section>
     
 
+    <section id="tabExtensions" class="tab-panel">
+      <div class="ext-head">
+        <div>
+          <h2>Central de Extensões</h2>
+          <p>Conecte seus marketplaces ao Precificador e gerencie as integrações em um só lugar.</p>
+        </div>
+        <label class="ext-search">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <input type="search" data-ext-search placeholder="Pesquise por integrações e marketplaces..." autocomplete="off" />
+        </label>
+      </div>
+
+      <nav class="ext-inner-tabs" aria-label="Seções da Central de Extensões">
+        <button class="ext-inner-tab active" type="button" data-ext-inner-tab="descubra"><i data-lucide="house" aria-hidden="true"></i>Descubra</button>
+        <button class="ext-inner-tab" type="button" data-ext-inner-tab="integracoes"><i data-lucide="plug" aria-hidden="true"></i>Integrações</button>
+        <button class="ext-inner-tab" type="button" data-ext-inner-tab="instalacoes"><i data-lucide="package-check" aria-hidden="true"></i>Minhas instalações</button>
+      </nav>
+
+      <h3 class="ext-section-title"><i data-lucide="star" aria-hidden="true"></i>Marketplaces</h3>
+      <p class="ext-section-sub">Venda mais usando os maiores marketplaces.</p>
+
+      <div class="ext-grid" data-ext-grid></div>
+      <p class="ext-no-results" data-ext-no-results hidden>Nenhum marketplace encontrado para essa busca.</p>
+
+      <div class="ext-empty" data-ext-empty hidden>
+        <i data-lucide="plug-zap" aria-hidden="true"></i>
+        <h3>Nenhum marketplace conectado ainda</h3>
+        <p>Quando você conectar um marketplace na aba Descubra, ele aparece aqui para gerenciar.</p>
+      </div>
+
+      <div class="ext-modal-backdrop" data-ext-modal role="dialog" aria-modal="true" aria-labelledby="extModalTitle">
+        <div class="ext-modal">
+          <div class="ext-modal-brand" data-ext-modal-brand><span></span></div>
+          <h3 id="extModalTitle" data-ext-modal-title>Conectar marketplace</h3>
+          <p>A conexão com este marketplace ainda está em construção. Em breve você vai autorizar sua loja por aqui, sem sair do Precificador.</p>
+          <button type="button" data-ext-modal-close>Entendi</button>
+        </div>
+      </div>
+    </section>
+
   </div>
 
   <script src="/assets/adapter.js"></script>
+  <script src="/assets/extensoes.js"></script>
   <script src="/assets/marketplace-identity.js"></script>
   <script src="/assets/app-copy-price.js"></script>
   <script>window.addEventListener('load', function () { if (window.lucide) window.lucide.createIcons(); });</script>
