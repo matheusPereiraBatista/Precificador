@@ -34,6 +34,24 @@ describe('API Node', () => {
     expect(res.json().user.role).toBe('admin');
     expect(String(res.headers['set-cookie'])).toContain('HttpOnly');
   });
+  it('rotas do Meu Negócio exigem sessão e servem a página logado', async () => {
+    const rotas = ['/meu-negocio', '/meu-negocio/dashboard/mensal', '/meu-negocio/dashboard/diario',
+      '/meu-negocio/dashboard/pedidos-de-venda', '/meu-negocio/dashboard/vendas-canal', '/meu-negocio/dashboard/metas'];
+    for (const url of rotas) {
+      const semSessao = await app.inject({ url });
+      expect(semSessao.statusCode).toBe(302);
+      expect(semSessao.headers.location).toBe('/login');
+    }
+    const { cookie } = await login('user@teste.local');
+    for (const url of rotas) {
+      const res = await app.inject({ url, headers: { cookie } });
+      expect(res.statusCode).toBe(200);
+      expect(res.body).toContain('Meu Negócio');
+    }
+    const dados = await app.inject({ url: '/assets/meu-negocio-data.js' });
+    expect(dados.statusCode).toBe(200);
+    expect(dados.body).toContain('fictícios');
+  });
   it('rejeita sem sessão e sem CSRF', async () => {
     expect((await app.inject({ url: '/api/products' })).statusCode).toBe(401);
     const { cookie } = await login('user@teste.local');
