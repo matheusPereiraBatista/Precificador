@@ -4,23 +4,25 @@
 window.CADASTROS_DATA = {
   demo: true,
   usuario: { nome: 'Loja Exemplo', detalhe: 'Conta de demonstração' },
+  // Colunas na mesma ordem do sketch/prints: Cadastros, Anúncios, Ferramentas, Relatórios.
   menu: [
-    { titulo: 'Produtos', itens: [
+    { titulo: 'Cadastros', itens: [
       ['Produtos', '/cadastros/produtos'],
-      ['Categorias de produtos', '/cadastros/categorias-produtos'],
-      ['Listas de preços', '/cadastros/listas-precos'],
-    ] },
-    { titulo: 'Clientes', itens: [
       ['Clientes e fornecedores', '/cadastros/clientes-fornecedores'],
       ['Vendedores', '/cadastros/vendedores'],
-    ] },
-    { titulo: 'Financeiro', itens: [
       ['Contas financeiras', '/cadastros/contas-financeiras'],
       ['Categorias financeiras', '/cadastros/categorias-financeiras'],
       ['Formas de pagamento', '/cadastros/formas-pagamento'],
+      ['Ver relatórios de cadastros', '/cadastros/relatorio-vendas'],
     ] },
-    { titulo: 'Outros', itens: [
+    { titulo: 'Anúncios e publicidade', itens: [
       ['Gestão de campanhas (ADS)', '/cadastros/campanhas-ads'],
+    ] },
+    { titulo: 'Ferramentas', itens: [
+      ['Categorias de produtos', '/cadastros/categorias-produtos'],
+      ['Listas de preços', '/cadastros/listas-precos'],
+    ] },
+    { titulo: 'Relatórios', itens: [
       ['Relatório de vendas', '/cadastros/relatorio-vendas'],
     ] },
   ],

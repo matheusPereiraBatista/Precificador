@@ -20,17 +20,17 @@
   // ---------- Componentes ----------
   function topbar() {
     const menuCadastros = [
-      ['Produtos', [['Produtos', '/cadastros/produtos'], ['Categorias de produtos', '/cadastros/categorias-produtos'], ['Listas de preços', '/cadastros/listas-precos']]],
-      ['Clientes', [['Clientes e fornecedores', '/cadastros/clientes-fornecedores'], ['Vendedores', '/cadastros/vendedores']]],
-      ['Financeiro', [['Contas financeiras', '/cadastros/contas-financeiras'], ['Categorias financeiras', '/cadastros/categorias-financeiras'], ['Formas de pagamento', '/cadastros/formas-pagamento']]],
-      ['Outros', [['Gestão de campanhas (ADS)', '/cadastros/campanhas-ads'], ['Relatório de vendas', '/cadastros/relatorio-vendas']]],
+      ['Cadastros', [['Produtos', '/cadastros/produtos'], ['Clientes e fornecedores', '/cadastros/clientes-fornecedores'], ['Vendedores', '/cadastros/vendedores'], ['Contas financeiras', '/cadastros/contas-financeiras'], ['Categorias financeiras', '/cadastros/categorias-financeiras'], ['Formas de pagamento', '/cadastros/formas-pagamento'], ['Ver relatórios de cadastros', '/cadastros/relatorio-vendas']]],
+      ['Anúncios e publicidade', [['Gestão de campanhas (ADS)', '/cadastros/campanhas-ads']]],
+      ['Ferramentas', [['Categorias de produtos', '/cadastros/categorias-produtos'], ['Listas de preços', '/cadastros/listas-precos']]],
+      ['Relatórios', [['Relatório de vendas', '/cadastros/relatorio-vendas']]],
     ];
     return `<header class="mn-topbar">
       <a class="mn-brand" href="/"><span class="mn-brand-mark" aria-hidden="true">P</span> Precificador</a>
       <nav class="mn-vertentes" aria-label="Categorias do sistema">
         <a class="mn-vertente" href="/meu-negocio" aria-current="page">Meu Negócio ▾</a>
         <span class="cad-mega-wrap">
-          <button class="mn-vertente" type="button" id="mn-cadastros-btn" aria-haspopup="true" aria-expanded="false">Cadastros ▾</button>
+          <button class="mn-vertente" type="button" id="mn-cadastros-btn" aria-haspopup="menu" aria-expanded="false">Cadastros ▾</button>
           <div class="cad-mega" id="mn-cadastros-mega" hidden role="menu" aria-label="Cadastros">
             ${menuCadastros.map(([coluna, itens]) => `<div><h3>${coluna}</h3>
               ${itens.map(([nome, href]) => `<a href="${href}" role="menuitem">${nome}</a>`).join('')}</div>`).join('')}

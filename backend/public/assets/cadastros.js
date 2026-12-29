@@ -30,7 +30,7 @@
       <nav class="mn-vertentes" aria-label="Categorias do sistema">
         <a class="mn-vertente" href="/meu-negocio">Meu Negócio ▾</a>
         <span class="cad-mega-wrap">
-          <button class="mn-vertente" type="button" id="cad-menu-btn" aria-haspopup="true" aria-expanded="false" aria-current="page">Cadastros ▾</button>
+          <button class="mn-vertente" type="button" id="cad-menu-btn" aria-haspopup="menu" aria-expanded="false" aria-current="page">Cadastros ▾</button>
           ${megaMenu()}
         </span>
         ${['Vendas', 'Estoque', 'Financeiro'].map((n) => `<button class="mn-vertente" type="button" data-em-breve="${n}">${n} ▾<small>em breve</small></button>`).join('')}
@@ -54,23 +54,27 @@
       'Sem estoque': 'aviso', Pausada: 'aviso' }[situacao] || 'info';
     return `<span class="cad-badge ${classe}">${esc(situacao)}</span>`;
   }
-  function toolbar({ placeholder, novo, importar = true, exportar = true }) {
+  function toolbar({ placeholder, novo, importar = true, exportar = true,
+    aplicado = 'Exibindo pela ordem de inclusão', buscaCurta = false }) {
     return `<div class="cad-toolbar">
-      <label class="cad-busca"><input id="cad-busca" type="search" value="${esc(estado.busca)}"
+      <label class="cad-busca${buscaCurta ? ' cad-busca-curta' : ''}"><input id="cad-busca" type="search" value="${esc(estado.busca)}"
         placeholder="${esc(placeholder)}" aria-label="${esc(placeholder)}" /><span aria-hidden="true">⌕</span></label>
       ${importar ? '<button class="mn-btn" type="button" data-acao="importar">⇪ Importar</button>' : ''}
       ${exportar ? '<button class="mn-btn" type="button" data-acao="exportar">⇩ Exportar</button>' : ''}
       ${novo ? `<button class="mn-btn mn-btn-primario" type="button" data-acao="novo">+ ${esc(novo)}</button>` : ''}
     </div>
-    <p class="cad-aplicado">Exibindo pela ordem de inclusão <button type="button" data-acao="limpar">× Limpar</button>
+    <p class="cad-aplicado">${esc(aplicado)} <button type="button" data-acao="limpar" aria-label="Limpar filtros aplicados">× Limpar</button>
       <span id="cad-selecionados" aria-live="polite"></span></p>`;
   }
   function painelFiltros(campos) {
     if (!campos) return '';
     return `<aside class="cad-painel" aria-label="Filtros"><h3>▽ Filtrar</h3>
       <form class="cad-filtros" data-filtros>
-        ${campos.map(([rotulo, opcoes]) => `<label class="mn-campo">${esc(rotulo)}
-          <select aria-label="${esc(rotulo)}">${opcoes.map((o) => `<option>${esc(o)}</option>`).join('')}</select></label>`).join('')}
+        ${campos.map(([rotulo, opcoes]) => opcoes
+          ? `<label class="mn-campo">${esc(rotulo)}
+          <select aria-label="${esc(rotulo)}">${opcoes.map((o) => `<option>${esc(o)}</option>`).join('')}</select></label>`
+          : `<label class="mn-campo">${esc(rotulo)}
+          <input type="text" aria-label="${esc(rotulo)}" /></label>`).join('')}
         <button class="mn-btn mn-btn-primario" type="submit">Filtrar</button>
       </form></aside>`;
   }
@@ -129,7 +133,8 @@
   // ---------- Views ----------
   function viewProdutos() {
     const itens = filtrar(D.produtos, ['codigo', 'descricao', 'categoria', 'situacao']);
-    const conteudo = `${toolbar({ placeholder: 'Pesquisar por código, descrição ou GTIN', novo: 'Incluir cadastro' })}
+    const conteudo = `${toolbar({ placeholder: 'Pesquisar por código, descrição ou GTIN', novo: 'Incluir cadastro',
+      aplicado: 'Situação: Últimos incluídos' })}
       <div class="cad-aviso"><span aria-hidden="true">ⓘ</span><div>
         <strong>Precificação ligada ao cadastro</strong>
         <p>Quando a API entrar, preço e custo daqui alimentam o cálculo de margem por canal.</p></div></div>
@@ -147,9 +152,16 @@
         ['Situação', ['Últimos incluídos', 'Ativos', 'Inativos', 'Sem estoque']],
         ['Estoque', ['Selecione uma opção', 'Com estoque', 'Sem estoque']],
         ['Imagens', ['Selecione uma opção', 'Com imagem', 'Sem imagem']],
+        ['Lote', null],
+        ['Tags', ['Todos', 'Exemplo', 'Promoção']],
         ['Categoria', ['Todas', 'Categoria exemplo A', 'Categoria exemplo B', 'Categoria exemplo C']],
+        ['NCM', ['Selecione uma opção', 'Sem NCM', 'Com NCM']],
+        ['Classificação', ['Todas', 'Produto', 'Serviço']],
         ['Tipo', ['Todos', 'Simples', 'Kit', 'Variação']],
-        ['Loja virtual', ['Todos', 'Canal A', 'Canal B']],
+        ['Lojas virtuais', ['Todos', 'Canal A', 'Canal B']],
+        ['Marca', null],
+        ['Fornecedor', null],
+        ['Cód. fornecedor', null],
       ]),
       conteudo,
       painelAcoes([
@@ -179,7 +191,7 @@
   }
 
   function viewVendedores() {
-    const conteudo = `${toolbar({ placeholder: 'Pesquisar', novo: null, importar: false, exportar: false })}
+    const conteudo = `${toolbar({ placeholder: 'Pesquisar', novo: null, importar: false, exportar: false, buscaCurta: true })}
       ${D.vendedores.length
         ? tabelaCadastro([
             { titulo: 'Nome', render: (v) => esc(v.nome) },

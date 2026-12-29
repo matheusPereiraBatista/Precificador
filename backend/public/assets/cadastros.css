@@ -34,6 +34,7 @@
 .cad-busca{display:flex;align-items:center;gap:8px;flex:1;min-width:min(420px,100%);
   background:var(--mn-surface);border:1px solid var(--mn-border);border-radius:10px;padding:9px 13px}
 .cad-busca input{background:none;border:0;color:var(--mn-text);width:100%;outline:none}
+.cad-busca-curta{flex:0 1 420px}
 .cad-aplicado{color:var(--mn-muted);font-size:13px;margin:0 0 12px}
 .cad-aplicado button{background:none;border:0;color:var(--mn-info);padding:0 4px}
 .cad-seletor{background:none;border:0;color:var(--mn-info);font-weight:600;padding:4px}
