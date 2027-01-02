@@ -1,0 +1,105 @@
+/* Cadastros — componentes sobre o shell do Meu Negócio (tema escuro roxo) */
+
+/* Mega menu da vertente Cadastros */
+.cad-mega-wrap{position:relative}
+.cad-mega{position:absolute;top:calc(100% + 10px);left:0;z-index:30;display:grid;
+  grid-template-columns:repeat(4,minmax(190px,1fr));gap:8px 28px;width:min(920px,92vw);
+  background:var(--mn-surface);border:1px solid var(--mn-border);border-radius:16px;
+  padding:20px 22px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.cad-mega[hidden]{display:none}
+.cad-mega h3{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mn-muted)}
+.cad-mega a{display:block;padding:7px 9px;border-radius:8px;color:var(--mn-text)}
+.cad-mega a:hover{background:var(--mn-surface-2)}
+.cad-mega a[aria-current="page"]{background:linear-gradient(90deg,var(--mn-primary-2),transparent);color:#fff}
+
+/* Layout da tela de cadastro: filtros | conteúdo | ações */
+.cad-layout{display:grid;grid-template-columns:230px minmax(0,1fr) 230px;gap:20px;align-items:start}
+.cad-layout.sem-filtros{grid-template-columns:minmax(0,1fr) 230px}
+.cad-layout.sem-acoes{grid-template-columns:230px minmax(0,1fr)}
+.cad-layout.so-conteudo{grid-template-columns:minmax(0,1fr)}
+.cad-painel{background:var(--mn-surface);border:1px solid var(--mn-border);border-radius:var(--mn-radius);padding:16px}
+.cad-painel h3{margin:0 0 12px;font-size:15px}
+.cad-filtros{display:grid;gap:12px}
+.cad-acoes{display:grid;gap:4px}
+.cad-acao{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;
+  color:var(--mn-muted);padding:8px 9px;border-radius:8px}
+.cad-acao:hover{color:var(--mn-text);background:var(--mn-surface-2)}
+.cad-acoes .cad-grupo{margin:12px 0 4px;font-weight:700;color:var(--mn-text);font-size:13px}
+.cad-info{margin-top:16px;border-top:1px solid var(--mn-border);padding-top:14px}
+.cad-info span{color:var(--mn-muted);font-size:13px;display:block}
+.cad-info strong{font-size:22px;color:var(--mn-ok)}
+
+/* Toolbar de busca e ações */
+.cad-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.cad-busca{display:flex;align-items:center;gap:8px;flex:1;min-width:min(420px,100%);
+  background:var(--mn-surface);border:1px solid var(--mn-border);border-radius:10px;padding:9px 13px}
+.cad-busca input{background:none;border:0;color:var(--mn-text);width:100%;outline:none}
+.cad-busca-curta{flex:0 1 420px}
+.cad-aplicado{color:var(--mn-muted);font-size:13px;margin:0 0 12px}
+.cad-aplicado button{background:none;border:0;color:var(--mn-info);padding:0 4px}
+.cad-seletor{background:none;border:0;color:var(--mn-info);font-weight:600;padding:4px}
+
+/* Tabela de cadastro */
+.cad-tabela-wrap{overflow-x:auto;background:var(--mn-surface);border:1px solid var(--mn-border);border-radius:var(--mn-radius)}
+table.cad-tabela{width:100%;border-collapse:collapse;font-size:14px}
+.cad-tabela th,.cad-tabela td{padding:11px 12px;border-bottom:1px solid var(--mn-border);text-align:left;white-space:nowrap;vertical-align:middle}
+.cad-tabela th{color:var(--mn-muted);font-weight:600;font-size:13px}
+.cad-tabela td.num,.cad-tabela th.num{text-align:right}
+.cad-tabela tbody tr:hover{background:var(--mn-surface-2)}
+.cad-tabela .cad-sub{color:var(--mn-muted);font-size:12px;display:block}
+.cad-thumb{display:grid;place-items:center;width:42px;height:42px;border-radius:9px;
+  background:var(--mn-surface-2);border:1px solid var(--mn-border);color:var(--mn-muted)}
+.cad-menu-linha{background:none;border:0;color:var(--mn-muted);padding:4px 8px;border-radius:7px}
+.cad-menu-linha:hover{color:var(--mn-text);background:var(--mn-surface-2)}
+.cad-badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px;font-size:12px;border:1px solid var(--mn-border)}
+.cad-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mn-muted)}
+.cad-badge.ativo,.cad-badge.ativa{color:var(--mn-ok)} .cad-badge.ativo::before,.cad-badge.ativa::before{background:var(--mn-ok)}
+.cad-badge.inativo,.cad-badge.inativa{color:var(--mn-erro)} .cad-badge.inativo::before,.cad-badge.inativa::before{background:var(--mn-erro)}
+.cad-badge.aviso{color:var(--mn-aviso)} .cad-badge.aviso::before{background:var(--mn-aviso)}
+.cad-badge.info{color:var(--mn-info)} .cad-badge.info::before{background:var(--mn-info)}
+
+/* Árvore de categorias */
+.cad-arvore{background:var(--mn-surface);border:1px solid var(--mn-border);border-radius:var(--mn-radius);padding:6px 0}
+.cad-arvore-item{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--mn-border)}
+.cad-arvore-item:last-child{border-bottom:0}
+.cad-arvore-item.grupo{font-weight:700}
+.cad-arvore-item .cad-nivel-1{margin-left:36px;border-left:3px solid var(--mn-primary);padding-left:14px}
+.cad-arvore-item .mn-spacer{margin-left:auto}
+
+/* Paginação */
+.cad-paginacao{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:flex-end;
+  color:var(--mn-muted);font-size:13px;margin-top:14px}
+.cad-paginacao button{background:none;border:0;color:var(--mn-muted);padding:4px 6px}
+.cad-paginacao button:hover:not(:disabled){color:var(--mn-text)}
+.cad-paginacao button:disabled{opacity:.45;cursor:not-allowed}
+.cad-paginacao select{background:var(--mn-surface);border:1px solid var(--mn-border);color:var(--mn-text);
+  border-radius:8px;padding:5px 8px}
+
+/* Avisos e estados */
+.cad-aviso{display:flex;gap:12px;align-items:flex-start;background:#12233d;border:1px solid #1d3a5f;
+  border-radius:var(--mn-radius);padding:14px 16px;margin-bottom:16px;color:#dbeafe}
+.cad-aviso strong{display:block}
+.cad-aviso p{margin:2px 0 0;color:#a9c6e8}
+.cad-vazio{text-align:center;padding:64px 20px;color:var(--mn-muted)}
+.cad-vazio .cad-vazio-icone{font-size:52px;color:var(--mn-primary);line-height:1}
+.cad-vazio h2{color:var(--mn-text);margin:16px 0 6px}
+
+/* Relatório de vendas */
+.cad-rel-filtros{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:14px;align-items:end;
+  background:var(--mn-surface);border:1px solid var(--mn-border);border-radius:var(--mn-radius);padding:16px;margin-bottom:14px}
+.cad-rel-resumo{display:flex;gap:26px;flex-wrap:wrap;background:var(--mn-surface);
+  border:1px solid var(--mn-border);border-radius:var(--mn-radius);padding:14px 16px;margin-top:14px}
+.cad-rel-resumo span{color:var(--mn-muted);font-size:12px;display:block;text-transform:uppercase;letter-spacing:.05em}
+.cad-rel-resumo strong{font-size:16px}
+.cad-campanha-card{background:var(--mn-surface);border:1px solid var(--mn-border);border-radius:var(--mn-radius);padding:20px;margin-bottom:16px}
+.cad-campanha-card select{background:var(--mn-surface-2);border:1px solid var(--mn-border);color:var(--mn-text);
+  border-radius:10px;padding:10px 12px;min-width:min(420px,100%)}
+
+@media (max-width:1200px){
+  .cad-layout,.cad-layout.sem-filtros,.cad-layout.sem-acoes{grid-template-columns:1fr}
+  .cad-rel-filtros{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .cad-mega{grid-template-columns:1fr 1fr;position:fixed;left:10px;right:10px;top:118px;width:auto}
+  .cad-rel-filtros{grid-template-columns:1fr}
+}

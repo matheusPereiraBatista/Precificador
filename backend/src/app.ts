@@ -10,7 +10,7 @@ import { prisma } from './lib/db.js';
 import { calculatePricing, DEFAULT_CHANNEL_CONFIG } from './lib/pricing.js';
 import { importItems, rowsFromFile } from './lib/catalog.js';
 import {
-  createSession, destroySession, ensureDefaultAdmin, hashPassword, rateLimitAttempt,
+  createSession, currentUser, destroySession, ensureDefaultAdmin, hashPassword, rateLimitAttempt,
   rateLimitClear, rateLimitMessage, requireAdmin, requireUser, verifyCsrf, verifyPassword,
 } from './lib/auth.js';
 
@@ -29,6 +29,45 @@ export async function buildApp() {
   // wildcard:false serve cada arquivo de public/ (index.html em /) sem colidir com a API.
   await app.register(fastifyStatic, { root: publicDir, prefix: '/', wildcard: false });
   app.get('/login', async (_req, reply) => reply.sendFile('login.html'));
+
+  // ---------- Meu Negócio (categoria baseada nos sketches; dados de demonstração no front) ----------
+  // Mesma proteção da área logada: sem sessão ativa, volta para /login.
+  const meuNegocioRoutes = [
+    '/meu-negocio',
+    '/meu-negocio/dashboard/mensal',
+    '/meu-negocio/dashboard/diario',
+    '/meu-negocio/dashboard/pedidos-de-venda',
+    '/meu-negocio/dashboard/vendas-canal',
+    '/meu-negocio/dashboard/metas',
+  ];
+  for (const route of meuNegocioRoutes) {
+    app.get(route, async (req, reply) => {
+      const auth = await currentUser(req);
+      if (!auth || auth.user.statusAssinatura === 'inativa') return reply.redirect('/login');
+      return reply.sendFile('meu-negocio.html');
+    });
+  }
+
+  // ---------- Cadastros (categoria baseada nos sketches; dados de demonstração no front) ----------
+  const cadastrosRoutes = [
+    '/cadastros/produtos',
+    '/cadastros/clientes-fornecedores',
+    '/cadastros/vendedores',
+    '/cadastros/contas-financeiras',
+    '/cadastros/categorias-financeiras',
+    '/cadastros/formas-pagamento',
+    '/cadastros/campanhas-ads',
+    '/cadastros/categorias-produtos',
+    '/cadastros/listas-precos',
+    '/cadastros/relatorio-vendas',
+  ];
+  for (const route of cadastrosRoutes) {
+    app.get(route, async (req, reply) => {
+      const auth = await currentUser(req);
+      if (!auth || auth.user.statusAssinatura === 'inativa') return reply.redirect('/login');
+      return reply.sendFile('cadastros.html');
+    });
+  }
 
   // ---------- Auth (login.php / logout.php) ----------
   const loginSchema = z.object({ email: z.string().email(), senha: z.string().min(1) });
